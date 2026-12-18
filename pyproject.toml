@@ -4,7 +4,8 @@ dynamic = ["version"]
 authors = [
     { name = "Astropy Specreduce contributors", email = "astropy-dev@googlegroups.com" }
 ]
-license = {file = "licenses/LICENSE.rst"}
+license = "BSD-3-Clause"
+license-files = ["licenses/*"]
 description = "Astropy coordinated package for Spectroscopic Reductions"
 readme = "README.rst"
 requires-python = ">=3.12"
@@ -53,8 +54,8 @@ Documentation = "https://specreduce.readthedocs.io/"
 [tool.setuptools]
 include-package-data = true
 
-[tool.setuptools.packages]
-find = {}  # Scanning implicit namespaces is active by default
+[tool.setuptools.packages.find]
+include = ["specreduce*"]
 
 [tool.setuptools.package-data]
 "specreduce.tests" = ["data/*.fits"]
@@ -63,7 +64,7 @@ find = {}  # Scanning implicit namespaces is active by default
 version_file = "specreduce/version.py"
 
 [build-system]
-requires = ["setuptools",
+requires = ["setuptools>=77.0.3",
             "setuptools_scm",
 ]
 build-backend = 'setuptools.build_meta'
