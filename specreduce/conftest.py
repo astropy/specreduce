@@ -64,14 +64,14 @@ def mk_test_spec_with_spectral_axis():
 # img = fits.getdata(fn).T
 @pytest.fixture
 def all_images():
-    np.random.seed(7)
+    rng = np.random.default_rng(7)
 
     filename = get_pkg_data_filename(
         "data/transposed_det_image_seq5_MIRIMAGE_P750Lexp1_s2d.fits", package="specreduce.tests")
     img = fits.getdata(filename)
     flux = img * (u.MJy / u.sr)
     sax = SpectralAxis(np.linspace(14.377, 3.677, flux.shape[-1]) * u.um)
-    unc = VarianceUncertainty(np.random.rand(*flux.shape))
+    unc = VarianceUncertainty(rng.random(flux.shape))
 
     all_images = {}
     all_images['arr'] = img
@@ -85,8 +85,8 @@ def all_images():
 
 @pytest.fixture
 def spec1d():
-    np.random.seed(7)
-    flux = np.random.random(50)*u.Jy
+    rng = np.random.default_rng(7)
+    flux = rng.random(50)*u.Jy
     sa = np.arange(0, 50)*u.pix
     spec = Spectrum(flux, spectral_axis=sa)
     return spec
@@ -94,9 +94,9 @@ def spec1d():
 
 @pytest.fixture
 def spec1d_with_emission_line():
-    np.random.seed(7)
+    rng = np.random.default_rng(7)
     sa = np.arange(0, 200)*u.pix
-    flux = (np.random.randn(200) +
+    flux = (rng.standard_normal(200) +
             10*np.exp(-0.01*((sa.value-130)**2)) +
             sa.value/100) * u.Jy
     spec = Spectrum(flux, spectral_axis=sa)
@@ -105,9 +105,9 @@ def spec1d_with_emission_line():
 
 @pytest.fixture
 def spec1d_with_absorption_line():
-    np.random.seed(7)
+    rng = np.random.default_rng(7)
     sa = np.arange(0, 200)*u.pix
-    flux = (np.random.randn(200) -
+    flux = (rng.standard_normal(200) -
             10*np.exp(-0.01*((sa.value-130)**2)) +
             sa.value/100) * u.Jy
     spec = Spectrum(flux, spectral_axis=sa)
