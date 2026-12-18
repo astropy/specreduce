@@ -105,8 +105,10 @@ filterwarnings = [
 
     [tool.coverage.run]
         omit = [
+            "specreduce/conftest.py",
             "specreduce/tests/*",
             "specreduce/version*",
+            "*/specreduce/conftest.py",
             "*/specreduce/tests/*",
             "*/specreduce/version*",
         ]
