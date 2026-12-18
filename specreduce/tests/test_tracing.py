@@ -27,9 +27,9 @@ def mk_img(nrows=200, ncols=160, nan_slices=None, add_noise=True):
     col_model = models.Gaussian1D(amplitude=1, mean=nrows / 2, stddev=sigma_pix)
     noise = 0
     if add_noise:
-        np.random.seed(7)
+        rng = np.random.RandomState(7)
         sigma_noise = 1
-        noise = np.random.normal(scale=sigma_noise, size=(nrows, ncols))
+        noise = rng.normal(scale=sigma_noise, size=(nrows, ncols))
 
     index_arr = np.tile(np.arange(nrows), (ncols, 1))
     img = col_model(index_arr.T) + noise
@@ -115,14 +115,14 @@ def test_array_trace():
 @pytest.mark.filterwarnings("ignore:Model is linear in parameters")
 def test_fit_trace():
     # create image (process adapted from compare_extractions.ipynb)
-    np.random.seed(7)
+    rng = np.random.RandomState(7)
     nrows = 200
     ncols = 160
     sigma_pix = 4
     sigma_noise = 1
 
     col_model = models.Gaussian1D(amplitude=1, mean=nrows / 2, stddev=sigma_pix)
-    noise = np.random.normal(scale=sigma_noise, size=(nrows, ncols))
+    noise = rng.normal(scale=sigma_noise, size=(nrows, ncols))
 
     index_arr = np.tile(np.arange(nrows), (ncols, 1))
     img = col_model(index_arr.T) + noise

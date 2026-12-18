@@ -15,7 +15,6 @@ def mk_gaussian_img(nrows=20, ncols=16, mean=10, stddev=4):
     # note: this should become a fixture eventually, since other tests use
     # similar functions to generate test data.
 
-    np.random.seed(7)
     col_model = models.Gaussian1D(amplitude=1, mean=mean, stddev=stddev)
     index_arr = np.tile(np.arange(nrows), (ncols, 1))
 
