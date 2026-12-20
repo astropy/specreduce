@@ -501,9 +501,9 @@ def test_background_no_input_uncertainty():
     nrows, ncols = 10, 20
 
     # Create image with known noise pattern (no uncertainty provided)
-    np.random.seed(42)
+    rng = np.random.default_rng(42)
     noise_stddev = 2.0
-    flux = 100.0 + np.random.normal(0, noise_stddev, (nrows, ncols))
+    flux = 100.0 + rng.normal(0, noise_stddev, (nrows, ncols))
     img = Spectrum(
         flux * u.DN,
         spectral_axis=np.arange(ncols) * u.pix

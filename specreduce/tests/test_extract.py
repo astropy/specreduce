@@ -652,9 +652,9 @@ class TestMasksExtract:
         spec2dvar = np.ones((nrows, ncols))
         noise = 0
         if add_noise:
-            np.random.seed(7)
+            rng = np.random.default_rng(7)
             sigma_noise = 1
-            noise = np.random.normal(scale=sigma_noise, size=(nrows, ncols))
+            noise = rng.normal(scale=sigma_noise, size=(nrows, ncols))
 
         index_arr = np.tile(np.arange(nrows), (ncols, 1))
         img = col_model(index_arr.T) + noise
