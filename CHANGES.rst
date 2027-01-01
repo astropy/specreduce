@@ -53,7 +53,7 @@ Other changes
   the remote retrieval path. [#326]
 
 - Removed the optional ``photutils`` dependency; Poisson noise in
-  ``SynthImage`` is now generated directly with NumPy.
+  ``SynthImage`` is now generated directly with NumPy. [#332]
 
 1.9.0 (2026-05-06)
 ------------------
