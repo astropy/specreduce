@@ -298,7 +298,18 @@ def test_read_noise_changes_image_and_is_reproducible():
 
 def test_poisson_noise_reproducible_with_seed():
     img = SynthImage(nx=40, ny=40, seed=7).add_background(100).add_poisson_noise()
-    assert np.array_equal(img.to_array(), img.to_array())
+    arr = img.to_array()
+    assert arr.dtype == np.float64
+    assert np.array_equal(arr, img.to_array())
+    assert abs(arr.mean() - 100) < 2.0
+    assert abs(arr.var() - 100) < 15.0
+
+
+@pytest.mark.parametrize("bad_level", [-1.0, np.nan, np.inf])
+def test_poisson_noise_rejects_invalid_signal(bad_level):
+    img = SynthImage(nx=10, ny=10, seed=0).add_background(bad_level).add_poisson_noise()
+    with pytest.raises(ValueError, match="Poisson noise"):
+        img.to_array()
 
 
 def test_different_seed_differs():

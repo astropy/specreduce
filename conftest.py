@@ -27,7 +27,6 @@ def pytest_configure(config):
         PYTEST_HEADER_MODULES.pop('h5py', None)
         PYTEST_HEADER_MODULES['astropy'] = 'astropy'
         PYTEST_HEADER_MODULES['specutils'] = 'specutils'
-        PYTEST_HEADER_MODULES['photutils'] = 'photutils'
         PYTEST_HEADER_MODULES['synphot'] = 'synphot'
 
         from specreduce import __version__

@@ -52,6 +52,9 @@ Other changes
   local installation of PypeIt from which to load data, before falling back to
   the remote retrieval path. [#326]
 
+- Removed the optional ``photutils`` dependency; Poisson noise in
+  ``SynthImage`` is now generated directly with NumPy.
+
 1.9.0 (2026-05-06)
 ------------------
 
