@@ -9,7 +9,6 @@ dependencies:
   - specutils
   - matplotlib
   - pytest-astropy
-  - photutils
   - tox
   - sphinx-astropy
   - sphinx-copybutton

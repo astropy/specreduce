@@ -107,7 +107,7 @@ The reduction workflow follows a modular pipeline: **Trace → Background → Ex
 
 - Python ≥3.12
 - Core: numpy≥1.26, astropy≥6.0, scipy≥1.14, specutils≥2.0, matplotlib≥3.10, gwcs≥0.24, asdf≥3.3
-- Optional: photutils≥1.11 (Poisson noise in synthetic data; required by the tests), synphot≥1.3 (synthetic photometry)
+- Optional: synphot≥1.3 (synthetic photometry)
 
 ## Code Style
 

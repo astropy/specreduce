@@ -23,7 +23,6 @@ dependencies = [
 test = [
     "pytest>=7.4.0",
     "pytest-astropy>=0.11.0",
-    "photutils>=1.11",
 ]
 docs = [
     "numpy<=2.5",
@@ -31,13 +30,11 @@ docs = [
     "sphinx-copybutton",
     "sphinx-design",
     "matplotlib>=3.7",
-    "photutils>=1.11",
     "synphot",
     "nbsphinx",
     "ipykernel"
 ]
 all = [
-    "photutils>=1.11",
     "synphot>=1.3.post0",
 ]
 dev = [

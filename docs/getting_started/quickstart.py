@@ -7,7 +7,6 @@ from astropy.modeling import models, Model
 from astropy.wcs import WCS
 from astropy.nddata import StdDevUncertainty, CCDData, VarianceUncertainty
 import astropy.units as u
-from photutils.datasets import apply_poisson_noise
 
 from specreduce.utils.synth_data import SynthImage
 
@@ -129,9 +128,8 @@ def make_2d_spec_image(
     )
 
     if add_noise:
-        from photutils.datasets import apply_poisson_noise
-
-        spec_image = apply_poisson_noise(spec_image)
+        rng = np.random.default_rng()
+        spec_image = rng.poisson(spec_image).astype(spec_image.dtype)
 
     return CCDData(
         spec_image,
@@ -173,6 +171,7 @@ def make_science_and_arcs(ndisp: int = 1000, ncross: int = 300):
         source_profile=models.Moffat1D(amplitude=1, alpha=0.3),
     )
 
+    rng = np.random.default_rng()
     arcs = []
     for linelist in ["HeI", "NeI"]:
         arc = (
@@ -180,7 +179,8 @@ def make_science_and_arcs(ndisp: int = 1000, ncross: int = 300):
             .add_arcs(linelists=[linelist], line_fwhm=3)
             .to_ccddata()
         )
-        arc.data = apply_poisson_noise(200 * (arc.data / arc.data.max()) + 10) - 10
+        scaled = 200 * (arc.data / arc.data.max()) + 10
+        arc.data = rng.poisson(scaled).astype(scaled.dtype) - 10
         arcs.append(arc)
     return science, arcs
 

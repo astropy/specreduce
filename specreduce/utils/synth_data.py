@@ -194,7 +194,7 @@ class SynthImage:
         return self.add_arcs(linelists, **kwargs)
 
     def add_poisson_noise(self) -> "SynthImage":
-        """Apply Poisson noise to the rendered signal (requires photutils)."""
+        """Apply Poisson noise to the rendered signal."""
         return self._clone(_poisson=True)
 
     def add_read_noise(self, sigma: float) -> "SynthImage":
@@ -254,8 +254,11 @@ class SynthImage:
 
         rng = np.random.default_rng(self._seed)
         if self._poisson:
-            from photutils.datasets import apply_poisson_noise
-            signal = apply_poisson_noise(signal, seed=rng)
+            if not np.all(np.isfinite(signal)):
+                raise ValueError("Signal must not contain non-finite values for Poisson noise.")
+            if np.any(signal < 0):
+                raise ValueError("Signal must not contain negative values for Poisson noise.")
+            signal = rng.poisson(signal).astype(signal.dtype)
         if self._read_noise is not None:
             signal = signal + rng.normal(0.0, self._read_noise, size=signal.shape)
 
